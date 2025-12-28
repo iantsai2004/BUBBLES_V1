@@ -267,9 +267,9 @@ export function InteractiveBubble({
           ease: 'easeInOut',
         },
       }}
-      onTapStart={!isStable ? handleBlowStart : undefined}
-      onTapCancel={!isStable ? handleBlowEnd : undefined}
-      onTap={!isStable ? handleBlowEnd : undefined}
+      onMouseDown={!isStable ? handleBlowStart : undefined}
+      onMouseUp={!isStable ? handleBlowEnd : undefined}
+      onMouseLeave={!isStable ? handleBlowEnd : undefined}
       onClick={isStable ? handlePoke : undefined}
     >
       {/* 主泡泡容器 */}
@@ -281,16 +281,18 @@ export function InteractiveBubble({
           'flex items-center justify-center'
         )}
         style={{
-          width: currentSize,
-          height: currentSize,
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
           background: `radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.1))`,
         }}
         animate={{
+          width: currentSize,
+          height: currentSize,
           scale: isStable ? 1 : [1, 1.05, 1],
         }}
         transition={{
+          width: { duration: 0.1, ease: 'linear' },
+          height: { duration: 0.1, ease: 'linear' },
           scale: {
             duration: 2,
             repeat: isStable ? 0 : Infinity,

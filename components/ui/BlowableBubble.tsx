@@ -117,7 +117,7 @@ export function BlowableBubble({
   
   useEffect(() => {
     // 只在首次渲染且未完成時自動開始（沒有 position 表示是正在吹的泡泡）
-    if (!autoStartRef.current && !isComplete && !isPoked && !position && !isBlowingRef.current) {
+    if (!autoStartRef.current && !isComplete && !isPoked && position === undefined && !isBlowingRef.current) {
       autoStartRef.current = true
       // 延遲一點點，確保組件完全渲染
       const timer = setTimeout(() => {
@@ -201,7 +201,7 @@ export function BlowableBubble({
       
       return () => clearTimeout(timer)
     }
-  }, []) // 只在組件首次渲染時執行一次
+  }, [isComplete, isPoked, position]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 停止吹泡泡
   const handleBlowEnd = useCallback(() => {
@@ -435,14 +435,16 @@ export function BlowableBubble({
       className={cn('relative', className)}
       style={{
         pointerEvents: 'auto',
-        width: `${currentSize}px`,
-        height: `${currentSize}px`,
         ...(position && { left: `${position.x}px`, top: `${position.y}px` }),
       }}
       animate={{
+        width: currentSize,
+        height: currentSize,
         y: isComplete ? [0, -10, 0] : 0,
       }}
       transition={{
+        width: { duration: 0.1, ease: 'linear' },
+        height: { duration: 0.1, ease: 'linear' },
         y: {
           duration: 3,
           repeat: isComplete ? Infinity : 0,
